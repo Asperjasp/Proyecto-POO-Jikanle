@@ -1,0 +1,8 @@
+build/
+lib/*.jar
+lib/*.part
+private/
+*.class
+.DS_Store
+__pycache__/
+tmp/

@@ -1,0 +1,37 @@
+{
+  "retrieved": "2026-10-22",
+  "jlptEntries": 7811,
+  "jlptSpellings": 8287,
+  "files": [
+    {
+      "source": "evanclan/OpenJLPT",
+      "path": "data/csv/vocab-n1.csv",
+      "blobSha": "35447f78e562838e1b3c8186f4ea17d711e5d6b5"
+    },
+    {
+      "source": "evanclan/OpenJLPT",
+      "path": "data/csv/vocab-n2.csv",
+      "blobSha": "e560948b314af9b465fc34b95f290f92de7d0c53"
+    },
+    {
+      "source": "evanclan/OpenJLPT",
+      "path": "data/csv/vocab-n3.csv",
+      "blobSha": "8e8b9290d31a7c38f309bea62e5ff111665f4a68"
+    },
+    {
+      "source": "evanclan/OpenJLPT",
+      "path": "data/csv/vocab-n4.csv",
+      "blobSha": "0fe0e55cf58e4cbf5c83cebeb4fe4612fc470bab"
+    },
+    {
+      "source": "evanclan/OpenJLPT",
+      "path": "data/csv/vocab-n5.csv",
+      "blobSha": "8c79f0a333db50d0e9c4c2fe735059c356130c57"
+    },
+    {
+      "source": "hingston/japanese",
+      "path": "44998-japanese-words.txt",
+      "blobSha": "3907b33e1c0e0a36ef3f2f8489b74979dfd1c398"
+    }
+  ]
+}

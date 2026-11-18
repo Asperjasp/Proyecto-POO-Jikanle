@@ -1,0 +1,63 @@
+classDiagram
+    class Criterio {
+        <<abstract>>
+        -String nombre
+        +acepta(Palabra) boolean
+    }
+    Criterio <|-- CriterioNivel
+    Criterio <|-- CriterioFrecuencia
+    Criterio <|-- CriterioTexto
+    class CriterioNivel {
+        -int nivel
+        +acepta(Palabra) boolean
+    }
+    class CriterioFrecuencia {
+        -int limite
+        +acepta(Palabra) boolean
+    }
+    class CriterioTexto {
+        -String consulta
+        +acepta(Palabra) boolean
+    }
+    Main o-- Criterio : catalogo[]
+    Main --> Analizador
+    Analizador o-- Lexico
+    Analizador o-- Segmentador
+    Analizador --> Informe : crea
+    Segmentador <|-- SegmentadorEspaciado
+    Segmentador <|-- SegmentadorKuromoji
+    class Segmentador {
+        <<abstract>>
+        +segmentar(String) Token[]
+    }
+    Segmentador --> Token
+    Informe o-- Cancion
+    Informe *-- Celda : matriz[6][6]
+    Informe o-- Palabra : palabras[]
+    Celda o-- Palabra : palabras[]
+    Informe --> Criterio : filtrar()
+    Palabra --> BandaFrecuencia
+    class Palabra {
+        -String lema
+        -String lectura
+        -int nivel
+        -int rango
+        -int apariciones
+        +registrarAparicion()
+    }
+    class Leccion {
+        <<abstract>>
+        -Cancion cancion
+        -int nivelObjetivo
+        -Palabra[] palabras
+        -Kanji[] kanjis
+        +crearMaterial() String[]
+    }
+    Leccion <|-- LeccionVocabulario
+    Leccion <|-- LeccionKanji
+    Leccion <|-- LeccionRepaso
+    Main o-- Leccion : catalogo[]
+    Leccion o-- Cancion
+    Leccion o-- Palabra : vocabulario[]
+    Leccion o-- Kanji : kanjis[]
+    Kanji o-- Palabra : palabras[]

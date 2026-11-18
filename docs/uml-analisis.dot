@@ -1,0 +1,24 @@
+digraph Analisis {
+  graph [rankdir=TB, bgcolor=white, nodesep=.35, ranksep=.46, splines=polyline];
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, color="#5b2f96", fillcolor="#f7f2fb", style=filled];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=.7];
+  Main [label="{Main|− entrada: Scanner\l− analizador: Analizador\l− informe: Informe\l− catalogo: Criterio[]\l|+ main(String[]): void\l− menu(): void\l}"];
+  Analizador [label="{Analizador|− lexico: Lexico\l− segmentador: Segmentador\l− cancionesAnalizadas: int\l|+ analizar(Cancion): Informe\l}"];
+  Lexico [label="{Lexico|− niveles: String[][]\l− frecuencias: String[][]\l|+ buscarNivel(...): int\l+ buscarRango(String): int\l}"];
+  Segmentador [label="{«abstracta» Segmentador|+ segmentar(String): Token[]\l+ getDescripcion(): String\l}"];
+  SegmentadorEspaciado [label="{SegmentadorEspaciado|+ segmentar(String): Token[]\l}"];
+  SegmentadorKuromoji [label="{SegmentadorKuromoji|+ segmentar(String): Token[]\l}"];
+  Informe [label="{Informe|− cancion: Cancion\l− palabras: Palabra[]\l− matriz: Celda[6][6]\l|+ filtrar(Criterio): Palabra[]\l+ getCelda(int,int): Celda\l}"];
+  Celda [label="{Celda|− palabras: Palabra[]\l− cantidad: int\l|+ agregar(Palabra): void\l}"];
+  Token [label="{Token|− superficie: String\l− lema: String\l− lectura: String\l|+ getLema(): String\l}"];
+  {rank=same; Lexico; Segmentador; Informe;}
+  {rank=same; SegmentadorEspaciado; SegmentadorKuromoji; Celda; Token;}
+  Main -> Analizador [label="usa"];
+  Analizador -> Lexico [label="consulta"];
+  Analizador -> Segmentador [label="delega"];
+  Analizador -> Informe [label="crea"];
+  SegmentadorEspaciado -> Segmentador [arrowhead=empty];
+  SegmentadorKuromoji -> Segmentador [arrowhead=empty];
+  Segmentador -> Token [label="produce", constraint=false];
+  Informe -> Celda [label="36 celdas"];
+}

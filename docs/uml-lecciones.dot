@@ -1,0 +1,20 @@
+digraph Lecciones {
+  graph [rankdir=TB, bgcolor=white, nodesep=.35, ranksep=.48, splines=polyline];
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, color="#5b2f96", fillcolor="#f7f2fb", style=filled];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=.7];
+  Leccion [label="{«abstracta» Leccion|− titulo: String\l− cancion: Cancion\l− nivelObjetivo: int\l− palabras: Palabra[]\l− kanjis: Kanji[]\l|+ getObjetivo(): String\l+ crearMaterial(): String[]\l}"];
+  LeccionVocabulario [label="{LeccionVocabulario|+ getObjetivo(): String\l+ crearMaterial(): String[]\l}"];
+  LeccionKanji [label="{LeccionKanji|+ getObjetivo(): String\l+ crearMaterial(): String[]\l}"];
+  LeccionRepaso [label="{LeccionRepaso|+ getObjetivo(): String\l+ crearMaterial(): String[]\l}"];
+  {rank=same; LeccionVocabulario; LeccionKanji; LeccionRepaso;}
+  LeccionVocabulario -> Leccion [arrowhead=empty, label="hereda"];
+  LeccionKanji -> Leccion [arrowhead=empty];
+  LeccionRepaso -> Leccion [arrowhead=empty];
+  Cancion [label="{Cancion|− titulo: String\l− letra: String\l|+ getTitulo(): String\l}"];
+  Palabra [label="{Palabra|− lema: String\l− nivel: int\l− apariciones: int\l|+ registrarAparicion(): void\l}"];
+  Kanji [label="{Kanji|− simbolo: String\l− palabras: Palabra[]\l|+ registrarPalabra(Palabra): void\l}"];
+  {rank=same; Cancion; Palabra; Kanji;}
+  Leccion -> Cancion [label="1 canción"];
+  Leccion -> Palabra [label="0..* palabras"];
+  Leccion -> Kanji [label="0..* kanji"];
+}

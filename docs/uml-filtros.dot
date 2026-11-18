@@ -1,0 +1,13 @@
+digraph Filtros {
+  graph [rankdir=TB, bgcolor=white, nodesep=.38, ranksep=.5];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#5b2f96", fillcolor="#f7f2fb", style=filled];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555", arrowsize=.7];
+  Criterio [label="{«abstracta» Criterio|− nombre: String\l|+ acepta(Palabra): boolean\l}"];
+  CriterioNivel [label="{CriterioNivel|− nivel: int\l|+ acepta(Palabra): boolean\l}"];
+  CriterioFrecuencia [label="{CriterioFrecuencia|− limite: int\l|+ acepta(Palabra): boolean\l}"];
+  CriterioTexto [label="{CriterioTexto|− consulta: String\l|+ acepta(Palabra): boolean\l}"];
+  {rank=same; CriterioNivel; CriterioFrecuencia; CriterioTexto;}
+  CriterioNivel -> Criterio [arrowhead=empty];
+  CriterioFrecuencia -> Criterio [arrowhead=empty];
+  CriterioTexto -> Criterio [arrowhead=empty];
+}
