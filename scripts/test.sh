@@ -5,6 +5,10 @@ bash scripts/build.sh
 mkdir -p build/tests
 javac --release 17 -encoding UTF-8 -cp build/classes -d build/tests tests/AnalizadorTest.java
 java -cp build/classes:build/tests AnalizadorTest
+javac --release 17 -encoding UTF-8 -cp build/classes -d build/tests tests/LeccionRepasoRetoTest.java
+java -cp build/classes:build/tests LeccionRepasoRetoTest
+javac --release 17 -encoding UTF-8 -cp build/classes -d build/tests tests/EscritorioTest.java
+java -Djava.awt.headless=true -Dfile.encoding=UTF-8 -cp build/classes:build/tests EscritorioTest
 if [[ -f build/classes/integracion/SegmentadorKuromoji.class ]]; then
     javac --release 17 -encoding UTF-8 -cp 'build/classes:lib/*' -d build/tests tests/KuromojiTest.java
     java -cp 'build/classes:build/tests:lib/*' KuromojiTest

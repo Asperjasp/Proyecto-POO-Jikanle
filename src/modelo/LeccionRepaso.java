@@ -12,6 +12,8 @@ public final class LeccionRepaso extends Leccion {
 
     @Override public String[] crearMaterial() {
         Palabra[] palabras = getPalabras();
+        // getPalabras devuelve una copia, así el informe conserva el orden de la letra.
+        Arrays.sort(palabras, (a, b) -> Integer.compare(b.getApariciones(), a.getApariciones()));
         String[] material = new String[palabras.length];
         int cantidad = 0;
         for (Palabra palabra : palabras) {
@@ -19,9 +21,6 @@ public final class LeccionRepaso extends Leccion {
                 material[cantidad++] = palabra.getLema() + " · " + palabra.getApariciones() + " veces";
             }
         }
-        // EJERCICIO PARA EL ESTUDIANTE: ordena las palabras repetidas de mayor
-        // a menor número de apariciones con arreglos y ciclos, antes de crear
-        // cada línea. Pista y prueba específica: docs/ejercicio.md.
         return Arrays.copyOf(material, cantidad);
     }
 }

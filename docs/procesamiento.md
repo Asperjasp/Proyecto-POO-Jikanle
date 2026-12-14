@@ -12,7 +12,7 @@ Cancion (texto UTF-8)
   -> Lexico (nivel JLPT y rango de palabra)
   -> Informe (Palabra[], totales y Celda[6][6])
   -> Criterio[] (filtros) o Leccion[] (material didáctico)
-  -> Main (presenta el resultado)
+  -> Biblioteca y PanelEstudio (Swing) o Main (consola)
 ```
 
 1. `Cancion` exige título, texto y un máximo de 50.000 caracteres.
@@ -36,4 +36,4 @@ Con `歌った。歌う。`, el segmentador automático debería producir dos ap
 - El corpus Leeds representa su colección de textos, no la distribución de canciones ni la dificultad real para cada estudiante. `Sin rango` y `Sin JLPT` son resultados explícitos, no errores del programa.
 - `LeccionKanji` extrae caracteres Han de las palabras del nivel elegido. Eso no significa que los caracteres tengan ese nivel JLPT. Los componentes se incluirían después usando [KRADFILE](https://www.edrdg.org/krad/kradinf.html), con atribución y una prueba de carga.
 
-El código propio de Entrega 2 mantiene arreglos y matrices. Las bibliotecas externas tienen sus propias estructuras internas. Cuando lleguen colecciones y GUI en clase, se podrá mejorar el rendimiento de las consultas y añadir persistencia sin reescribir las reglas de clasificación.
+En la Entrega 3, `Analizador` conserva el orden de aparición en un `ArrayList` e indexa cada par de lema y lectura en un `HashMap`. `Biblioteca` coordina las consultas de Swing y delega la lectura y escritura del historial a `ArchivoCanciones`. El archivo conserva título, texto y modo. Al abrir una canción, el servicio reconstruye el informe con los diccionarios locales.

@@ -1,7 +1,8 @@
 package servicio;
 
 import java.io.IOException;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.HashMap;
 import datos.Lexico;
 import modelo.Cancion;
 import modelo.Informe;
@@ -21,28 +22,31 @@ public final class Analizador {
 
     public Informe analizar(Cancion cancion) throws IOException {
         Token[] tokens = segmentador.segmentar(cancion.getLetra());
-        Palabra[] palabras = new Palabra[tokens.length];
-        int cantidad = 0;
+        // La lista conserva el orden de aparición y el índice evita recorrerla por cada token.
+        ArrayList<Palabra> palabras = new ArrayList<>();
+        HashMap<Clave, Palabra> indice = new HashMap<>();
         for (Token original : tokens) {
             if (!TextoJapones.contieneJapones(original.getSuperficie())) continue;
             Token token = new Token(original.getSuperficie(), TextoJapones.normalizar(original.getLema()),
                     TextoJapones.hiragana(original.getLectura()), original.getCategoria());
-            Palabra existente = null;
-            for (int i = 0; i < cantidad && existente == null; i++) {
-                if (palabras[i].corresponde(token)) existente = palabras[i];
-            }
+            Clave clave = new Clave(token.getLema(), token.getLectura());
+            Palabra existente = indice.get(clave);
             if (existente != null) {
                 existente.registrarAparicion();
             } else {
-                palabras[cantidad++] = new Palabra(token, lexico.buscarNivel(token.getLema(), token.getLectura()),
+                Palabra nueva = new Palabra(token, lexico.buscarNivel(token.getLema(), token.getLectura()),
                         lexico.buscarRango(token.getLema()));
+                palabras.add(nueva);
+                indice.put(clave, nueva);
             }
         }
-        Informe informe = new Informe(cancion, Arrays.copyOf(palabras, cantidad));
+        Informe informe = new Informe(cancion, palabras.toArray(new Palabra[0]));
         cancionesAnalizadas++;
         aparicionesAnalizadas += informe.getApariciones();
         return informe;
     }
+
+    private record Clave(String lema, String lectura) {}
 
     public int getCancionesAnalizadas() { return cancionesAnalizadas; }
     public int getAparicionesAnalizadas() { return aparicionesAnalizadas; }

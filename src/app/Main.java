@@ -29,24 +29,29 @@ public final class Main {
     }
 
     public static void main(String[] args) {
+        if (args.length == 0) {
+            javax.swing.SwingUtilities.invokeLater(interfaz.VentanaPrincipal::abrir);
+            return;
+        }
         boolean manual = false;
         Path archivo = null;
         try {
             for (int i = 0; i < args.length; i++) {
                 switch (args[i]) {
                     case "--segmented": manual = true; break;
+                    case "--auto": break;
                     case "--file":
                         if (++i == args.length) throw new IllegalArgumentException("Falta la ruta de --file.");
                         archivo = Path.of(args[i]);
                         break;
                     case "--help":
                         System.out.println("bash run.sh [--segmented] [--file archivo.txt]\n"
-                                + "Sin argumentos: menú interactivo. --segmented: palabras ya separadas y lematizadas.");
+                                + "Sin argumentos: Swing. Consola: --auto o --segmented para texto separado.");
                         return;
                     default: throw new IllegalArgumentException("Argumento desconocido: " + args[i]);
                 }
             }
-            Segmentador segmentador = manual ? new SegmentadorEspaciado() : cargarAutomatico();
+            Segmentador segmentador = manual ? new SegmentadorEspaciado() : Segmentador.automatico();
             Lexico lexico = new Lexico(Path.of("data/jlpt.tsv"), Path.of("data/frequency.tsv"));
             Analizador analizador = new Analizador(lexico, segmentador);
             System.out.println("Jikanle · LyricLab — prototipo de consola\n" + lexico + "\n" + analizador.getModo());
@@ -61,15 +66,6 @@ public final class Main {
         } catch (IOException | IllegalArgumentException | IllegalStateException e) {
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
-        }
-    }
-
-    private static Segmentador cargarAutomatico() {
-        try {
-            return (Segmentador) Class.forName("integracion.SegmentadorKuromoji").getDeclaredConstructor().newInstance();
-        } catch (ReflectiveOperationException | LinkageError e) {
-            throw new IllegalStateException("Falta Kuromoji. Ejecuta: bash scripts/setup.sh\n"
-                    + "Para texto ya separado, usa: bash run.sh --segmented", e);
         }
     }
 

@@ -2,7 +2,7 @@ package modelo;
 
 import java.util.Arrays;
 
-public final class Informe {
+public final class Informe implements GrupoPalabras {
     private final Cancion cancion;
     private final Palabra[] palabras;
     private final Celda[][] matriz = new Celda[6][6];

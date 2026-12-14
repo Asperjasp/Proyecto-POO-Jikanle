@@ -1,0 +1,35 @@
+digraph Escritorio {
+  graph [rankdir=TB, bgcolor=white, nodesep=.30, ranksep=.46, splines=polyline, pad=.06];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11, color="#6343a7", fillcolor="#f7f4fc", style=filled, margin=".12,.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#5b516d", arrowsize=.75];
+  Main [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>Main</B></TD></TR><TR><TD ALIGN="LEFT">+ main(String[]): void</TD></TR></TABLE>>];
+  Ventana [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>VentanaPrincipal</B></TD></TR><TR><TD ALIGN="LEFT">+ abrir(): void</TD></TR></TABLE>>];
+  Panel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>PanelEstudio</B></TD></TR><TR><TD ALIGN="LEFT">− biblioteca: Biblioteca<BR ALIGN="LEFT"/>+ restaurar(): void<BR ALIGN="LEFT"/>− mostrar(String): void</TD></TR></TABLE>>];
+  Mapa [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>PanelMatriz</B></TD></TR><TR><TD ALIGN="LEFT">− botones: JButton[][]<BR ALIGN="LEFT"/>~ actualizar(): void</TD></TR></TABLE>>];
+  Servicio [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>Biblioteca</B></TD></TR><TR><TD ALIGN="LEFT">− actual: Informe<BR ALIGN="LEFT"/>− historial: ArrayList de Entrada</TD></TR><TR><TD ALIGN="LEFT">+ analizar(String, String, boolean): void<BR ALIGN="LEFT"/>+ abrir(Entrada): void<BR ALIGN="LEFT"/>+ buscar(GrupoPalabras, Criterio, String): Palabra[]<BR ALIGN="LEFT"/>+ material(int): String<BR ALIGN="LEFT"/>+ resumen(): Object[][]</TD></TR></TABLE>>,fillcolor="#e8dcff"];
+  Archivo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>ArchivoCanciones</B></TD></TR><TR><TD ALIGN="LEFT">− archivo: Path</TD></TR><TR><TD ALIGN="LEFT">+ cargar(): ArrayList de Entrada<BR ALIGN="LEFT"/>+ guardar(List de Entrada): void</TD></TR></TABLE>>];
+  Entrada [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>«record» Entrada</B></TD></TR><TR><TD ALIGN="LEFT">cancion: Cancion<BR ALIGN="LEFT"/>automatico: boolean</TD></TR></TABLE>>];
+  Analizador [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>Analizador</B></TD></TR><TR><TD ALIGN="LEFT">+ analizar(Cancion): Informe</TD></TR></TABLE>>];
+  Grupo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>«interfaz» GrupoPalabras</B></TD></TR><TR><TD ALIGN="LEFT">+ getPalabras(): Palabra[]<BR ALIGN="LEFT"/>+ getApariciones(): int</TD></TR></TABLE>>,fillcolor="#e5f5f2",color="#297869"];
+  Informe [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>Informe</B></TD></TR><TR><TD ALIGN="LEFT">− matriz: Celda[][]<BR ALIGN="LEFT"/>+ getCelda(int, int): Celda</TD></TR></TABLE>>];
+  Celda [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>Celda</B></TD></TR><TR><TD ALIGN="LEFT">− palabras: Palabra[]<BR ALIGN="LEFT"/>+ agregar(Palabra): void</TD></TR></TABLE>>];
+  Error [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD ALIGN="LEFT"><B>LetraInvalidaException</B></TD></TR><TR><TD ALIGN="LEFT">+ LetraInvalidaException(String)</TD></TR></TABLE>>];
+  {rank=same; Main; Ventana; Panel; Mapa}
+  {rank=same; Servicio; Archivo}
+  {rank=same; Analizador; Grupo; Entrada}
+  {rank=same; Informe; Celda; Error}
+  Main -> Ventana [style=dashed];
+  Ventana -> Panel [label="crea"];
+  Panel -> Mapa [dir=both,arrowtail=diamond, arrowhead=none];
+  Panel -> Servicio;
+  Mapa -> Servicio;
+  Servicio -> Archivo [label="guarda"];
+  Archivo -> Entrada [label="lee 0..*"];
+  Servicio -> Analizador [style=dashed,label="usa"];
+  Servicio -> Grupo [style=dashed,label="consulta"];
+  Servicio -> Error [style=dashed,label="lanza"];
+  Analizador -> Informe [style=dashed,label="crea"];
+  Grupo -> Informe [dir=back,arrowtail=empty,style=dashed];
+  Grupo -> Celda [dir=back,arrowtail=empty,style=dashed];
+  Informe -> Celda [dir=both,arrowtail=diamond,arrowhead=none, label="36"];
+}

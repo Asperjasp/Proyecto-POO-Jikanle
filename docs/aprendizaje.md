@@ -1,6 +1,6 @@
 # Ruta de aprendizaje: notebooks del curso → LyricLab
 
-El [repositorio oficial del profesor](https://github.com/dherreraal/object_oriented_programming) tiene notebooks Java organizados por `Clase_01` a `Clase_11` al momento de esta consulta (22-10-2026). Ábrelos en Google Colab como indica su README. El objetivo es estudiar un concepto, encontrarlo en el código y cambiar una pequeña parte que puedas justificar. No copies los ejemplos del curso como si fueran una funcionalidad propia.
+El [repositorio oficial del profesor](https://github.com/dherreraal/object_oriented_programming) tiene notebooks Java organizados por `Clase_01` a `Clase_13` al momento de esta consulta (13-12-2026). Ábrelos en Google Colab como indica su README. El objetivo es estudiar un concepto, encontrarlo en el código y cambiar una pequeña parte que puedas justificar. No copies los ejemplos del curso como si fueran una funcionalidad propia.
 
 | Notebook del profesor | Concepto | Busca aquí | Práctica corta |
 |---|---|---|---|
@@ -13,8 +13,10 @@ El [repositorio oficial del profesor](https://github.com/dherreraal/object_orien
 | [Clases 08 y 09: ciclos](https://github.com/dherreraal/object_oriented_programming/tree/main/Clase_08) | `while` y `for` | `Main.java`, `Analizador.java`, `Leccion.java` | Explica por qué se repite el menú y cómo se recorre `Palabra[]`. |
 | [Clase 10: objetos de nuevo](https://github.com/dherreraal/object_oriented_programming/blob/main/Clase_10/10_POO_Objects_Revisited.ipynb) | relaciones entre objetos | `Informe.java`, `Leccion.java` | Dibuja quién **contiene** a `Cancion`, `Palabra[]` y `Kanji[]`. |
 | [Clase 11: Strings](https://github.com/dherreraal/object_oriented_programming/blob/main/Clase_11/11_POO_Strings.ipynb) | búsqueda y formato | `CriterioTexto.java`, `Palabra.java` | Busca `contains`, `toLowerCase` y `String.format`. |
+| [Clase 12: arreglos y matrices](https://github.com/dherreraal/object_oriented_programming/blob/main/Clase_12/12_POO_Arrays_Matrices.ipynb) | `Palabra[]` y `Celda[][]` | `Informe.java`, `Celda.java` | Explica por qué la fila 1, columna 3 contiene `歌う`. |
+| [Clase 13: herencia y polimorfismo](https://github.com/dherreraal/object_oriented_programming/blob/main/Clase_13/13_POO_Herencia_Polimorfismo.ipynb) | clase abstracta y sobrescritura | `Leccion.java`, tres subclases, `Main.java` | Señala `crearMaterial()` en cada hija y su llamada desde `Leccion[]`. |
 
-Los nombres de esos notebooks indican el tema. **Arreglos, matrices, herencia y polimorfismo** son requisitos de Entrega 2, pero no aparecen como notebooks dedicados en las once carpetas consultadas. Para ellos usa la guía del proyecto y los ejemplos que publique después el profesor; en este repositorio estudia `Palabra[]`, `Celda[][]` y `Leccion[]` en ese orden.
+Para la defensa de Entrega 2, estudia `Palabra[]`, `Celda[][]` y `Leccion[]` en ese orden. Los requisitos adicionales de la Entrega Final están en la guía del proyecto; no los atribuyas a un notebook específico sin comprobarlo.
 
 ## Cómo se construye una clase Java aquí
 
@@ -25,7 +27,7 @@ Cada clase está en su propio archivo y declara un paquete: `src/modelo/Leccion.
 ## Tres ciclos de práctica de 30–45 minutos
 
 1. **Entender:** ejecuta `bash scripts/demo.sh`; dibuja el flujo `Cancion → Token → Palabra → Informe → Leccion`. Localiza en el código quién crea cada objeto y qué método cambia su estado.
-2. **Modificar:** completa [el ejercicio de `LeccionRepaso`](ejercicio.md). Mira el fallo esperado de `bash scripts/test-exercise.sh`, cambia un método, ejecuta ambas suites y explica por qué ahora ordena correctamente.
+2. **Modificar:** estudia [el ejercicio de `LeccionRepaso`](ejercicio.md). Ejecuta `bash scripts/test-exercise.sh` y explica por qué el repaso mantiene intacto el orden del informe.
 3. **Explicar:** sin leer este documento, cuenta en voz alta el ejemplo `歌う` repetido dos veces. Describe el resultado en el filtro N5, en la matriz y en la lección. Después graba el video de práctica siguiendo [el guion](demo-y-video.md).
 
 Haz commits pequeños de **tus cambios reales**, por ejemplo después del ejercicio y después de editar la documentación. En un equipo, cada persona debe construir y explicar una pieza distinta; el historial de Git debe reflejarlo. Antes de integrar a Jikanle, valida con alguien que prepara lecciones qué información realmente necesita. Este prototipo guarda datos locales y no cambia el backend de la empresa.

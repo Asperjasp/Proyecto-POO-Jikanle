@@ -14,6 +14,8 @@ El primer comando debe mostrar Java 17 o superior. La prueba normal debe termina
 
 Abre `slides/presentacion.html` en tu navegador antes de empezar la grabación. Avanza con las flechas del teclado y usa `F11` si quieres pantalla completa. Se puede imprimir a PDF desde el navegador con `Ctrl+P`. La diapositiva 5 es la **maqueta**, no una interfaz implementada.
 
+Para grabar ahora, sigue el [guion cronometrado de Equipo 8](guion-video-entrega2.md). Incluye el texto orientativo, los comandos exactos de la demo y el orden de ventanas.
+
 Para manejarlo **tú mismo** mientras grabas:
 
 ```bash
@@ -53,4 +55,4 @@ Si aparecen otros integrantes en el equipo, distribuyan partes del código y tra
 
 ## Artefactos de entrega que faltan completar
 
-El borrador de `docs/entrega2.md` tiene requisitos, historias con criterios de aceptación, justificación de POO y enlaces al UML. Hay un PDF de cuatro páginas en `output/pdf/`, claramente marcado como borrador; `scripts/build-document.py` permite agregar enlaces, integrantes, contribuciones y número de equipo. Antes de subirlo, revisa que el texto refleje las funcionalidades realmente probadas. No inventes una entrevista ni datos de uso. Renombra el documento final como `POO Proy Entrega 2 Equipo N.pdf` con el número real del equipo.
+El documento [docs/entrega2.md](entrega2.md) tiene requisitos, historias con criterios de aceptación, justificación de POO y enlaces al UML. El PDF de Equipo 8 está en `output/pdf/POO_Proy_Entrega_2_Equipo_8.pdf` y el Word editable en `output/word/POO_Proy_Entrega_2_Equipo_8.docx`. Antes de subir el PDF, incorpora el enlace **directo** del video al principio, revisa la página de contribuciones y verifica que todo describa funcionalidades probadas. `scripts/build-entrega2-document.py` es la fuente para regenerar el documento desde el repositorio. No declares una entrevista o una función que todavía no se haya realizado.

@@ -1,5 +1,7 @@
 package modelo;
 
+import excepciones.LetraInvalidaException;
+
 /** Texto de trabajo; no descarga letras ni necesita una cuenta. */
 public final class Cancion {
     public static final int MAX_CARACTERES = 50_000;
@@ -7,9 +9,9 @@ public final class Cancion {
     private final String letra;
 
     public Cancion(String titulo, String letra) {
-        if (titulo == null || titulo.isBlank()) throw new IllegalArgumentException("Escribe un título.");
-        if (letra == null || letra.isBlank()) throw new IllegalArgumentException("La letra está vacía.");
-        if (letra.length() > MAX_CARACTERES) throw new IllegalArgumentException("Máximo 50.000 caracteres por canción.");
+        if (titulo == null || titulo.isBlank()) throw new LetraInvalidaException("Escribe un título.");
+        if (letra == null || letra.isBlank()) throw new LetraInvalidaException("La letra está vacía.");
+        if (letra.length() > MAX_CARACTERES) throw new LetraInvalidaException("Máximo 50.000 caracteres por canción.");
         this.titulo = titulo.strip();
         this.letra = letra;
     }
