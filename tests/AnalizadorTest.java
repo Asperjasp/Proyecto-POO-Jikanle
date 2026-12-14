@@ -102,6 +102,18 @@ public final class AnalizadorTest {
         rechazo = false;
         try { new LeccionVocabulario(informeLeccion, 0); } catch (IllegalArgumentException e) { rechazo = true; }
         verificar(rechazo, "Valida nivel objetivo de lección");
+
+        // Pruebas de regresión: búsqueda por lema y lectura japonesa
+        Palabra cantar = new Palabra(
+                new Token("歌った", "歌う", "うたう", "verbo"),
+                5, 4671
+        );
+        verificar(new CriterioTexto("歌う").acepta(cantar), "Búsqueda por lema");
+        verificar(new CriterioTexto("うたう").acepta(cantar), "Búsqueda por hiragana");
+        verificar(new CriterioTexto("ウタウ").acepta(cantar), "Búsqueda por katakana");
+        verificar(new CriterioTexto("歌った").acepta(cantar), "Búsqueda por forma observada");
+        verificar(!new CriterioTexto("ねこ").acepta(cantar), "Sin falsos positivos");
+
         Files.delete(niveles);
         Files.delete(frecuencias);
         Files.delete(carpeta);
