@@ -2,6 +2,7 @@ package modelo;
 
 import java.util.Locale;
 import servicio.TextoJapones;
+import servicio.RomajiJapones;
 
 public final class CriterioTexto extends Criterio {
     private final String consulta;
@@ -15,7 +16,9 @@ public final class CriterioTexto extends Criterio {
     @Override public boolean acepta(Palabra palabra) {
         return normalizarBusqueda(palabra.getLema()).contains(consulta)
                 || normalizarBusqueda(palabra.getLectura()).contains(consulta)
-                || normalizarBusqueda(palabra.getEjemplo()).contains(consulta);
+                || normalizarBusqueda(palabra.getEjemplo()).contains(consulta)
+                || RomajiJapones.convertir(palabra.getLectura()).contains(consulta)
+                || RomajiJapones.convertir(palabra.getLema()).contains(consulta);
     }
 
     private static String normalizarBusqueda(String texto) {

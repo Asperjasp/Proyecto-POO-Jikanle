@@ -2,6 +2,9 @@ package interfaz;
 
 import java.awt.*;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.Locale;
 import java.nio.file.Path;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -9,6 +12,7 @@ import modelo.*;
 import persistencia.ArchivoCanciones;
 import persistencia.ArchivoCanciones.Entrada;
 import servicio.Biblioteca;
+import servicio.ExportadorLecciones;
 import static interfaz.Estilo.*;
 
 /** Vista de escritorio. Los cálculos y el historial pertenecen al servicio. */
@@ -135,6 +139,12 @@ public final class PanelEstudio extends JPanel {
         opciones.add(texto("Nivel de las palabras", 15, TINTA));
         opciones.add(nivel);
         nivel.addActionListener(e -> mostrarLecciones());
+        JButton exportarTxt = boton("Exportar TXT", false);
+        JButton exportarCsv = boton("Exportar CSV", false);
+        exportarTxt.addActionListener(e -> exportarLeccion(false));
+        exportarCsv.addActionListener(e -> exportarLeccion(true));
+        opciones.add(exportarTxt);
+        opciones.add(exportarCsv);
         practica.add(opciones, BorderLayout.NORTH);
         lecciones.setEditable(false);
         lecciones.setLineWrap(true);
@@ -210,6 +220,38 @@ public final class PanelEstudio extends JPanel {
     private void filtrar() {
         Criterio c = filtro.getSelectedIndex() == 0 ? null : (Criterio) filtro.getSelectedItem();
         palabras(lista, biblioteca.buscar(biblioteca.actual(), c, consulta.getText()));
+    }
+
+    /** Exporta el nivel seleccionado sin alterar el historial ni el informe. */
+    private void exportarLeccion(boolean csv) {
+        if (biblioteca.actual() == null) {
+            JOptionPane.showMessageDialog(this, "Analiza una canción antes de exportar.");
+            return;
+        }
+        int n = Integer.parseInt(nivel.getSelectedItem().toString().substring(1));
+        String extension = csv ? ".csv" : ".txt";
+        JFileChooser selector = new JFileChooser();
+        selector.setSelectedFile(new java.io.File("LyricLab_Leccion_N" + n + extension));
+        if (selector.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        Path destino = selector.getSelectedFile().toPath();
+        if (!destino.toString().toLowerCase(Locale.ROOT).endsWith(extension)) {
+            destino = Path.of(destino.toString() + extension);
+        }
+        if (Files.exists(destino) && JOptionPane.showConfirmDialog(this,
+                "El archivo ya existe. ¿Quieres reemplazarlo?", "Confirmar exportación",
+                JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+        try {
+            String contenido = csv
+                    ? ExportadorLecciones.csv(biblioteca.buscar(
+                            biblioteca.actual(), new CriterioNivel(n), ""))
+                    : ExportadorLecciones.texto(
+                            biblioteca.actual().getCancion().getTitulo(), "N" + n,
+                            biblioteca.material(n));
+            Files.writeString(destino, contenido, StandardCharsets.UTF_8);
+            JOptionPane.showMessageDialog(this, "Lección exportada a:\n" + destino.toAbsolutePath());
+        } catch (IOException e) {
+            error(e);
+        }
     }
 
     private void mostrarLecciones() {

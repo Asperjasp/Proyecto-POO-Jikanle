@@ -114,6 +114,16 @@ public final class AnalizadorTest {
         verificar(new CriterioTexto("歌った").acepta(cantar), "Búsqueda por forma observada");
         verificar(!new CriterioTexto("ねこ").acepta(cantar), "Sin falsos positivos");
 
+        // Pruebas de romaji: las lecturas son la fuente, no el texto con kanji.
+        Palabra romajiCantar = new Palabra(new Token("歌った", "歌う", "うたう", "verbo"), 5, 4671);
+        verificar(new CriterioTexto("utau").acepta(romajiCantar), "Romaji: utau");
+        verificar(new CriterioTexto("UTA").acepta(romajiCantar), "Romaji: mayúsculas y parcial");
+        verificar(!new CriterioTexto("neko").acepta(romajiCantar), "Romaji: no falsos positivos");
+        Palabra romajiMusica = new Palabra(new Token("音楽", "音楽", "おんがく", "sustantivo"), 5, 426);
+        verificar(new CriterioTexto("ongaku").acepta(romajiMusica), "Romaji: ongaku");
+        verificar(servicio.RomajiJapones.convertir("がっこう").equals("gakkou"), "Romaji: consonante doble");
+        verificar(servicio.RomajiJapones.convertir("きょう").equals("kyou"), "Romaji: digrafo");
+
         Files.delete(niveles);
         Files.delete(frecuencias);
         Files.delete(carpeta);
